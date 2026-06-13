@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { Poppins } from "next/font/google";
 import { usePathname } from "next/dist/client/components/navigation";
@@ -7,6 +8,7 @@ import { usePathname } from "next/dist/client/components/navigation";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
+import { NavbarSidebar } from "./navbar-sidebar";
 
 
 const poppins = Poppins({
@@ -42,16 +44,17 @@ const NavbarItem = ({
 };
 
 const navbarItems = [
-    { href: "/", label: "Home" },
-    { href: "/about", label: "About" },
-    { href: "/features", label: "Features" },
-    { href: "/pricing", label: "Pricing" },
-    { href: "/contact", label: "Contact" },
+    { href: "/", children: "Home" },
+    { href: "/about", children: "About" },
+    { href: "/features", children: "Features" },
+    { href: "/pricing", children: "Pricing" },
+    { href: "/contact", children: "Contact" },
 ];
 
-export const Navbar = () => {
 
+export const Navbar = () => {
     const pathname = usePathname();
+    const [isSidebarOpen, setIsSidebarOpen] = useState(true);
     
 
     return (
@@ -65,9 +68,39 @@ export const Navbar = () => {
             <div className="items-center gap-4 hidden lg:flex">
                 {navbarItems.map((item) => (
                     <NavbarItem key={item.href} href={item.href} IsActive={pathname === item.href}>
-                        {item.label}
+                        {item.children}
                     </NavbarItem>
                 ))}
+            </div>
+
+            <NavbarSidebar 
+                items={navbarItems}
+                open={isSidebarOpen}
+                onOpenChange={setIsSidebarOpen}
+            />
+
+            <div className="hidden lg:flex">
+                   <Button
+                    asChild
+                    variant="secondary"
+                    className="border-l border-t-0 border-b-0 border-r-0 px-12 h-full rounded-none bg-white hover:bg-pink-400 transition-colors text-lg"
+                   >
+                    <Link href="/sign-in">
+                        Log in
+                    </Link>
+                   </Button> 
+                   <Button
+                   asChild
+                   className="border-l border-t-0 border-b-0 border-r-0 px-12 h-full rounded-none bg-black text-white hover:bg-pink-400 hover:text-black transition-colors text-lg"
+                   >
+                        <Link href="/sign-up">
+                    Start Selling
+                        </Link>
+                    </Button> 
+            </div>
+
+            <div>
+                
             </div>
         </nav>
     );
